@@ -1,3 +1,13 @@
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -416,6 +426,12 @@ footer {
   © 2026 Director of Prefab Campaign
 </footer>
 
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+  
 <script>
 
 let power = 9999999;
