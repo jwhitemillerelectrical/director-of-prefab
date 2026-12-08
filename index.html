@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Director of Prefab | The Power Test</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #39414d, #10151c 75%);
+}
+header { padding: 28px 12px 8px; }
+h1 {
+  color: #ffcf35;
+  font-size: clamp(30px, 7vw, 54px);
+  margin: 8px 0;
+  text-shadow: 3px 3px #9a251d;
+}
+.subtitle {
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #eee;
+}
+.machine {
+  max-width: 470px;
+  margin: 20px auto;
+  padding: 24px 18px;
+  background: linear-gradient(135deg,#4b535e,#252b33);
+  border: 5px solid #aeb5bd;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px #0009;
+}
+.label {
+  color: #ffcf35;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.score {
+  background: #090d0d;
+  color: #69ff72;
+  font-family: monospace;
+  font-size: clamp(36px, 10vw, 57px);
+  font-weight: bold;
+  padding: 14px 5px;
+  margin: 12px 0;
+  border: 3px solid #777;
+  border-radius: 9px;
+  text-shadow: 0 0 12px #43ff52;
+}
+.meter {
+  height: 260px;
+  width: 62px;
+  background: #14191e;
+  border: 4px solid #aaa;
+  border-radius: 30px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+}
+.meter-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top,#e52d27,#ffbd28,#8aff64);
+  transition: height .7s ease;
+}
+.meter::after {
+  content: "POWER";
+  position: absolute;
+  top: 8px;
+  left: -1px;
+  width: 100%;
+  font-size: 9px;
+  font-weight: bold;
+  color: white;
+  z-index: 2;
+}
+.hammer {
+  font-size: 75px;
+  margin: 5px;
+  transition: transform .15s;
+}
+button {
+  border: 5px solid #ff8585;
+  background: radial-gradient(circle at 35% 25%,#ff7777,#c40000 70%);
+  color: white;
+  width: 210px;
+  height: 145px;
+  border-radius: 50%;
+  font-size: 26px;
+  font-weight: 1000;
+  cursor: pointer;
+  box-shadow: 0 12px 0 #760000, 0 18px 25px #0009;
+  text-shadow: 2px 2px #740000;
+  transition: transform .08s, box-shadow .08s;
+}
+button:active, button.hit {
+  transform: translateY(10px) scale(.97);
+  box-shadow: 0 2px 0 #760000;
+}
+button:focus-visible {
+  outline: 4px solid #ffcf35;
+  outline-offset: 5px;
+}
+.message {
+  min-height: 38px;
+  color: #ffcf35;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 22px 0 8px;
+}
+.stats {
+  margin: 18px 0;
+  color: #ddd;
+  font-size: 14px;
+}
+footer {
+  padding: 20px;
+  color: #aaa;
+  font-size: 12px;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+.shake { animation: shake .25s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle">THE OFFICIAL(ISH) CAMPAIGN EXPERIENCE</div>
+  <h1>DIRECTOR OF PREFAB</h1>
+  <div class="subtitle">THE POWER IS IN YOUR HANDS!</div>
+</header>
+
+<main class="machine" id="machine">
+  <div class="label">PREFAB POWER METER</div>
+
+  <div class="score" id="score">9,999,999</div>
+  <div class="label">ABSOLUTE UNSTOPPABLE POWER</div>
+
+  <div class="meter">
+    <div class="meter-fill" id="fill"></div>
+  </div>
+
+  <div class="hammer" id="hammer">🔨</div>
+
+  <button id="smash" type="button">
+    WHACK IT!
+  </button>
+
+  <div class="message" id="message">
+    STEP RIGHT UP!
+  </div>
+
+  <div class="stats">
+    BUTTON SMASHES: <strong id="smashes">0</strong>
+  </div>
+</main>
+
+<footer>
+  Officially Unofficial Prefab Power Score.<br>
+  For entertainment purposes only.<br><br>
+  © 2026 Director of Prefab Campaign
+</footer>
+
+<script>
+let power = 9999999;
+let smashes = 0;
+
+const score = document.getElementById("score");
+const smashCount = document.getElementById("smashes");
+const fill = document.getElementById("fill");
+const button = document.getElementById("smash");
+const message = document.getElementById("message");
+const hammer = document.getElementById("hammer");
+const machine = document.getElementById("machine");
+
+const messages = [
+  "NEW WORLD RECORD!",
+  "THE BELL IS RINGING!",
+  "PREFAB POWER OVERLOAD!",
+  "THAT'S SOME SERIOUS HAMMERING!",
+  "THE COMPETITION IS... WHERE?",
+  "UNBELIEVABLE STRENGTH!",
+  "THE METER CAN'T HANDLE IT!"
+];
+
+let audioContext;
+
+function ringBell() {
+  try {
+    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    [880, 1175, 1568].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime + index * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.16, audioContext.currentTime + index * 0.09 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + index * 0.09 + 0.5);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(audioContext.currentTime + index * 0.09);
+      oscillator.stop(audioContext.currentTime + index * 0.09 + 0.55);
+    });
+  } catch (error) {}
+}
+
+function smashIt() {
+  power++;
+  smashes++;
+
+  score.textContent = power.toLocaleString("en-US");
+  smashCount.textContent = smashes.toLocaleString("en-US");
+
+  fill.style.height = (70 + Math.random() * 30) + "%";
+  message.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+  button.classList.add("hit");
+  machine.classList.remove("shake");
+  hammer.textContent = "💥";
+
+  void machine.offsetWidth;
+  machine.classList.add("shake");
+
+  ringBell();
+
+  setTimeout(() => {
+    button.classList.remove("hit");
+    hammer.textContent = "🔨";
+  }, 220);
+}
+
+button.addEventListener("click", smashIt);
+
+document.addEventListener("keydown", event => {
+  if (event.code === "Space" && event.target.tagName !== "BUTTON") {
+    event.preventDefault();
+    smashIt();
+  }
+});
+</script>
+
+</body>
+</html>
