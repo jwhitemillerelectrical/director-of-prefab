@@ -5,8 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Director of Prefab | The Power Test</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -15,19 +19,27 @@ body {
   text-align: center;
   background:
     radial-gradient(circle at top, #39414d, #10151c 75%);
+  overflow-x: hidden;
 }
-header { padding: 28px 12px 8px; }
+
+header {
+  padding: 28px 12px 8px;
+}
+
 h1 {
   color: #ffcf35;
   font-size: clamp(30px, 7vw, 54px);
   margin: 8px 0;
   text-shadow: 3px 3px #9a251d;
 }
+
 .subtitle {
   letter-spacing: 3px;
   font-weight: bold;
   color: #eee;
+  font-size: 13px;
 }
+
 .machine {
   max-width: 470px;
   margin: 20px auto;
@@ -36,13 +48,16 @@ h1 {
   border: 5px solid #aeb5bd;
   border-radius: 24px;
   box-shadow: 0 12px 35px #0009;
+  position: relative;
 }
+
 .label {
   color: #ffcf35;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 2px;
 }
+
 .score {
   background: #090d0d;
   color: #69ff72;
@@ -54,44 +69,150 @@ h1 {
   border: 3px solid #777;
   border-radius: 9px;
   text-shadow: 0 0 12px #43ff52;
+  box-shadow: inset 0 0 15px #000;
 }
+
+.score.flash {
+  animation: scoreFlash .4s;
+}
+
+@keyframes scoreFlash {
+  50% {
+    color: #fff;
+    text-shadow: 0 0 25px #fff;
+  }
+}
+
+/* CARNIVAL THERMOMETER */
+
+.gauge-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 24px auto;
+}
+
 .meter {
-  height: 260px;
-  width: 62px;
-  background: #14191e;
-  border: 4px solid #aaa;
-  border-radius: 30px;
-  margin: 20px auto;
+  height: 275px;
+  width: 66px;
+  background: #10151b;
+  border: 5px solid #c4cbd1;
+  border-radius: 35px;
   position: relative;
   overflow: hidden;
+  box-shadow:
+    inset 0 0 12px #000,
+    0 0 12px #000;
 }
+
 .meter-fill {
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(to top,#e52d27,#ffbd28,#8aff64);
-  transition: height .7s ease;
+  height: 8%;
+  background: linear-gradient(
+    to top,
+    #ff2929 0%,
+    #ff9d22 40%,
+    #ffe84a 70%,
+    #8aff64 100%
+  );
+  transition: height .85s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 18px #ffdf36;
 }
-.meter::after {
-  content: "POWER";
+
+.meter-fill::before {
+  content: "★";
   position: absolute;
-  top: 8px;
-  left: -1px;
-  width: 100%;
-  font-size: 9px;
-  font-weight: bold;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
   color: white;
-  z-index: 2;
+  font-size: 25px;
+  text-shadow: 0 0 12px white, 0 0 22px #ffec40;
 }
+
+.meter.blast {
+  animation: meterFlash .65s ease-in-out;
+}
+
+@keyframes meterFlash {
+  0%, 100% {
+    box-shadow: inset 0 0 12px #000;
+  }
+  50% {
+    box-shadow:
+      0 0 20px 8px #ffe83d,
+      inset 0 0 20px #fff;
+  }
+}
+
+.meter-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 275px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffdb51;
+  text-align: left;
+}
+
+/* TOP BELL */
+
+.bell-area {
+  font-size: 44px;
+  height: 57px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 5px #777);
+}
+
+.bell-area.ring {
+  animation: bellRing .65s ease-in-out;
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(22deg); }
+  30% { transform: rotate(-22deg); }
+  45% { transform: rotate(17deg); }
+  60% { transform: rotate(-17deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.bell-area.ring span {
+  filter: drop-shadow(0 0 15px #ffe500);
+}
+
+/* HAMMER */
+
 .hammer {
   font-size: 75px;
   margin: 5px;
   transition: transform .15s;
 }
+
+.hammer.hit {
+  animation: hammerHit .25s;
+}
+
+@keyframes hammerHit {
+  0% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(-40deg) scale(1.25); }
+  70% { transform: rotate(15deg) scale(.9); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* BIG RED BUTTON */
+
 button {
   border: 5px solid #ff8585;
-  background: radial-gradient(circle at 35% 25%,#ff7777,#c40000 70%);
+  background: radial-gradient(
+    circle at 35% 25%,
+    #ff7777,
+    #c40000 70%
+  );
   color: white;
   width: 210px;
   height: 145px;
@@ -99,59 +220,129 @@ button {
   font-size: 26px;
   font-weight: 1000;
   cursor: pointer;
-  box-shadow: 0 12px 0 #760000, 0 18px 25px #0009;
+  box-shadow:
+    0 12px 0 #760000,
+    0 18px 25px #0009;
   text-shadow: 2px 2px #740000;
   transition: transform .08s, box-shadow .08s;
 }
-button:active, button.hit {
+
+button:active,
+button.hit {
   transform: translateY(10px) scale(.97);
   box-shadow: 0 2px 0 #760000;
 }
+
 button:focus-visible {
   outline: 4px solid #ffcf35;
   outline-offset: 5px;
 }
+
+/* MESSAGE */
+
 .message {
-  min-height: 38px;
+  min-height: 42px;
   color: #ffcf35;
   font-size: 22px;
   font-weight: bold;
   margin: 22px 0 8px;
+  text-shadow: 0 0 10px #ffb700;
 }
+
 .stats {
   margin: 18px 0;
   color: #ddd;
   font-size: 14px;
 }
+
+.machine.shake {
+  animation: machineShake .3s;
+}
+
+@keyframes machineShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1deg); }
+  40% { transform: translateX(8px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* SPARKS */
+
+.spark {
+  position: absolute;
+  font-size: 22px;
+  pointer-events: none;
+  animation: sparkFly .8s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x),var(--y)) scale(1.8);
+  }
+}
+
 footer {
   padding: 20px;
   color: #aaa;
   font-size: 12px;
 }
-@keyframes shake {
-  0%,100% { transform: translateX(0); }
-  25% { transform: translateX(-7px); }
-  75% { transform: translateX(7px); }
+
+@media (max-width: 500px) {
+  .machine {
+    margin: 16px 10px;
+    padding: 20px 12px;
+  }
 }
-.shake { animation: shake .25s; }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="subtitle">THE OFFICIAL(ISH) CAMPAIGN EXPERIENCE</div>
+  <div class="subtitle">
+    THE OFFICIAL(ISH) CAMPAIGN EXPERIENCE
+  </div>
+
   <h1>DIRECTOR OF PREFAB</h1>
-  <div class="subtitle">THE POWER IS IN YOUR HANDS!</div>
+
+  <div class="subtitle">
+    THE POWER IS IN YOUR HANDS!
+  </div>
 </header>
 
 <main class="machine" id="machine">
+
   <div class="label">PREFAB POWER METER</div>
 
   <div class="score" id="score">9,999,999</div>
-  <div class="label">ABSOLUTE UNSTOPPABLE POWER</div>
 
-  <div class="meter">
-    <div class="meter-fill" id="fill"></div>
+  <div class="label">
+    ABSOLUTE UNSTOPPABLE POWER
+  </div>
+
+  <div class="bell-area" id="bell">
+    <span>🔔</span>
+  </div>
+
+  <div class="gauge-area">
+
+    <div class="meter-labels">
+      <span>MAX!</span>
+      <span>WOW!</span>
+      <span>STRONG</span>
+      <span>WEAK</span>
+    </div>
+
+    <div class="meter" id="meter">
+      <div class="meter-fill" id="fill"></div>
+    </div>
+
   </div>
 
   <div class="hammer" id="hammer">🔨</div>
@@ -165,8 +356,10 @@ footer {
   </div>
 
   <div class="stats">
-    BUTTON SMASHES: <strong id="smashes">0</strong>
+    BUTTON SMASHES:
+    <strong id="smashes">0</strong>
   </div>
+
 </main>
 
 <footer>
@@ -176,6 +369,7 @@ footer {
 </footer>
 
 <script>
+
 let power = 9999999;
 let smashes = 0;
 
@@ -186,6 +380,8 @@ const button = document.getElementById("smash");
 const message = document.getElementById("message");
 const hammer = document.getElementById("hammer");
 const machine = document.getElementById("machine");
+const meter = document.getElementById("meter");
+const bell = document.getElementById("bell");
 
 const messages = [
   "NEW WORLD RECORD!",
@@ -194,65 +390,147 @@ const messages = [
   "THAT'S SOME SERIOUS HAMMERING!",
   "THE COMPETITION IS... WHERE?",
   "UNBELIEVABLE STRENGTH!",
-  "THE METER CAN'T HANDLE IT!"
+  "THE METER CAN'T HANDLE IT!",
+  "CALL THE CARNIVAL OWNER!",
+  "THAT THING IS OFF THE CHARTS!",
+  "PREFAB POWER SUPREME!"
 ];
 
 let audioContext;
 
 function ringBell() {
   try {
-    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === "suspended") audioContext.resume();
+    audioContext ??= new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
 
     [880, 1175, 1568].forEach((frequency, index) => {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
+
       oscillator.type = "sine";
       oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, audioContext.currentTime + index * 0.09);
-      gain.gain.exponentialRampToValueAtTime(0.16, audioContext.currentTime + index * 0.09 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + index * 0.09 + 0.5);
+
+      const start = audioContext.currentTime + index * 0.09;
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.5);
+
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
-      oscillator.start(audioContext.currentTime + index * 0.09);
-      oscillator.stop(audioContext.currentTime + index * 0.09 + 0.55);
+
+      oscillator.start(start);
+      oscillator.stop(start + 0.55);
     });
+
   } catch (error) {}
 }
 
+function makeSparks() {
+  const symbols = ["✨", "⭐", "💥", "⚡"];
+
+  for (let i = 0; i < 12; i++) {
+    const spark = document.createElement("div");
+
+    spark.className = "spark";
+    spark.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    spark.style.left = (40 + Math.random() * 20) + "%";
+    spark.style.top = "45%";
+
+    spark.style.setProperty(
+      "--x",
+      (Math.random() * 300 - 150) + "px"
+    );
+
+    spark.style.setProperty(
+      "--y",
+      (Math.random() * 260 - 130) + "px"
+    );
+
+    machine.appendChild(spark);
+
+    setTimeout(() => spark.remove(), 850);
+  }
+}
+
 function smashIt() {
+
   power++;
   smashes++;
 
   score.textContent = power.toLocaleString("en-US");
   smashCount.textContent = smashes.toLocaleString("en-US");
 
-  fill.style.height = (70 + Math.random() * 30) + "%";
-  message.textContent = messages[Math.floor(Math.random() * messages.length)];
+  score.classList.remove("flash");
+  void score.offsetWidth;
+  score.classList.add("flash");
 
-  button.classList.add("hit");
+  // Shoot the thermometer to the top
+  fill.style.height = "8%";
+  void fill.offsetWidth;
+  fill.style.height = "100%";
+
+  // Flash the meter
+  meter.classList.remove("blast");
+  void meter.offsetWidth;
+  meter.classList.add("blast");
+
+  // Ring the bell
+  bell.classList.remove("ring");
+  void bell.offsetWidth;
+  bell.classList.add("ring");
+
+  // Hammer animation
+  hammer.classList.remove("hit");
+  void hammer.offsetWidth;
+  hammer.classList.add("hit");
+
+  // Shake the machine
   machine.classList.remove("shake");
-  hammer.textContent = "💥";
-
   void machine.offsetWidth;
   machine.classList.add("shake");
 
+  // Button press
+  button.classList.add("hit");
+
+  // Random carnival announcement
+  message.textContent =
+    messages[Math.floor(Math.random() * messages.length)];
+
+  // Sparks!
+  makeSparks();
+
+  // Sound!
   ringBell();
 
   setTimeout(() => {
     button.classList.remove("hit");
-    hammer.textContent = "🔨";
-  }, 220);
+    hammer.classList.remove("hit");
+  }, 250);
+
 }
 
 button.addEventListener("click", smashIt);
 
 document.addEventListener("keydown", event => {
-  if (event.code === "Space" && event.target.tagName !== "BUTTON") {
+
+  if (
+    event.code === "Space" &&
+    event.target.tagName !== "BUTTON"
+  ) {
     event.preventDefault();
     smashIt();
   }
+
 });
+
 </script>
 
 </body>
