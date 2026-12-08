@@ -299,6 +299,54 @@ footer {
     padding: 20px 12px;
   }
 }
+
+
+
+.poster-gallery {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 25px 15px;
+  background: #252b33;
+  border: 3px solid #aeb5bd;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #0008;
+}
+
+.poster-gallery h2 {
+  color: #ffcf35;
+  font-size: 30px;
+  text-shadow: 2px 2px #9a251d;
+}
+
+.poster-gallery h3 {
+  color: #eee;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.poster-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 5px solid #d6b34c;
+  border-radius: 5px;
+  box-shadow: 0 8px 18px #0009;
+  transition: transform .25s;
+}
+
+.poster-grid img:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+  
 </style>
 </head>
 
@@ -533,5 +581,33 @@ document.addEventListener("keydown", event => {
 
 </script>
 
+
+<section class="poster-gallery">
+
+  <h2>CAMPAIGN HEADQUARTERS</h2>
+  <h3>THE OFFICIAL POSTER WALL</h3>
+
+  <div class="poster-grid">
+
+    <img
+      src="images/preview_6b181e58eb5565.63600544.jpg"
+      alt="Director of Prefab campaign poster">
+
+    <img
+      src="images/Screenshot%202026-12-08%20100117.png"
+      alt="Director of Prefab campaign poster">
+
+  </div>
+
+</section>
+
+<footer>
+  Officially Unofficial Prefab Power Score.<br>
+  For entertainment purposes only.<br><br>
+  © 2026 Director of Prefab Campaign
+</footer>
+
 </body>
 </html>
+
+  
