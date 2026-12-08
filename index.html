@@ -1,372 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Director of Prefab | The Power Test</title>
-
 <style>
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  text-align: center;
-  background: radial-gradient(circle at top, #39414d, #10151c 75%);
-  overflow-x: hidden;
-}
-
+body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: white; text-align: center; background: radial-gradient(circle at top, #39414d, #10151c 75%); overflow-x: hidden; }
 header { padding: 28px 12px 8px; }
-
-h1 {
-  color: #ffcf35;
-  font-size: clamp(30px, 7vw, 54px);
-  margin: 8px 0;
-  text-shadow: 3px 3px #9a251d;
-}
-
-.subtitle {
-  letter-spacing: 3px;
-  font-weight: bold;
-  color: #eee;
-  font-size: 13px;
-}
-
-.machine {
-  max-width: 470px;
-  margin: 20px auto;
-  padding: 24px 18px;
-  background: linear-gradient(135deg,#4b535e,#252b33);
-  border: 5px solid #aeb5bd;
-  border-radius: 24px;
-  box-shadow: 0 12px 35px #0009;
-  position: relative;
-}
-
-.label {
-  color: #ffcf35;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.score {
-  background: #090d0d;
-  color: #69ff72;
-  font-family: monospace;
-  font-size: clamp(36px, 10vw, 57px);
-  font-weight: bold;
-  padding: 14px 5px;
-  margin: 12px 0;
-  border: 3px solid #777;
-  border-radius: 9px;
-  text-shadow: 0 0 12px #43ff52;
-  box-shadow: inset 0 0 15px #000;
-}
-
+h1 { color: #ffcf35; font-size: clamp(30px, 7vw, 54px); margin: 8px 0; text-shadow: 3px 3px #9a251d; }
+.subtitle { letter-spacing: 3px; font-weight: bold; color: #eee; font-size: 13px; }
+.machine { max-width: 470px; margin: 20px auto; padding: 24px 18px; background: linear-gradient(135deg,#4b535e,#252b33); border: 5px solid #aeb5bd; border-radius: 24px; box-shadow: 0 12px 35px #0009; position: relative; }
+.label { color: #ffcf35; font-size: 14px; font-weight: bold; letter-spacing: 2px; }
+.score { background: #090d0d; color: #69ff72; font-family: monospace; font-size: clamp(36px, 10vw, 57px); font-weight: bold; padding: 14px 5px; margin: 12px 0 6px; border: 3px solid #777; border-radius: 9px; text-shadow: 0 0 12px #43ff52; box-shadow: inset 0 0 15px #000; }
 .score.flash { animation: scoreFlash .4s; }
-
-@keyframes scoreFlash {
-  50% { color: #fff; text-shadow: 0 0 25px #fff; }
-}
-
-.gauge-area {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin: 24px auto;
-}
-
-.meter {
-  height: 275px;
-  width: 66px;
-  background: #10151b;
-  border: 5px solid #c4cbd1;
-  border-radius: 35px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 12px #000, 0 0 12px #000;
-}
-
-.meter-fill {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 8%;
-  background: linear-gradient(to top,
-    #ff2929 0%, #ff9d22 40%, #ffe84a 70%, #8aff64 100%);
-  transition: height .85s cubic-bezier(.2,.8,.2,1);
-  box-shadow: 0 0 18px #ffdf36;
-}
-
-.meter-fill::before {
-  content: "★";
-  position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: white;
-  font-size: 25px;
-  text-shadow: 0 0 12px white, 0 0 22px #ffec40;
-}
-
+@keyframes scoreFlash { 50% { color: #fff; text-shadow: 0 0 25px #fff; } }
+.live-indicator { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 12px; color: #bfffc3; font-size: 11px; font-weight: bold; letter-spacing: 1.4px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: #5cff69; box-shadow: 0 0 10px #5cff69; animation: livePulse 1.4s infinite; }
+.live-indicator.offline { color: #ffb5b5; }
+.live-indicator.offline .live-dot { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation: none; }
+@keyframes livePulse { 50% { opacity: .35; transform: scale(.75); } }
+.gauge-area { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 24px auto; }
+.meter { height: 275px; width: 66px; background: #10151b; border: 5px solid #c4cbd1; border-radius: 35px; position: relative; overflow: hidden; box-shadow: inset 0 0 12px #000, 0 0 12px #000; }
+.meter-fill { position: absolute; bottom: 0; width: 100%; height: 8%; background: linear-gradient(to top,#ff2929 0%,#ff9d22 40%,#ffe84a 70%,#8aff64 100%); transition: height .85s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 18px #ffdf36; }
+.meter-fill::before { content: "★"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: white; font-size: 25px; text-shadow: 0 0 12px white, 0 0 22px #ffec40; }
 .meter.blast { animation: meterFlash .65s ease-in-out; }
-
-@keyframes meterFlash {
-  0%, 100% { box-shadow: inset 0 0 12px #000; }
-  50% { box-shadow: 0 0 20px 8px #ffe83d, inset 0 0 20px #fff; }
-}
-
-.meter-labels {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 275px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #ffdb51;
-  text-align: left;
-}
-
-.bell-area {
-  font-size: 44px;
-  height: 57px;
-  margin-bottom: 5px;
-  filter: drop-shadow(0 0 5px #777);
-}
-
+@keyframes meterFlash { 0%,100% { box-shadow: inset 0 0 12px #000; } 50% { box-shadow: 0 0 20px 8px #ffe83d, inset 0 0 20px #fff; } }
+.meter-labels { display: flex; flex-direction: column; justify-content: space-between; height: 275px; font-size: 12px; font-weight: bold; color: #ffdb51; text-align: left; }
+.bell-area { font-size: 44px; height: 57px; margin-bottom: 5px; filter: drop-shadow(0 0 5px #777); }
 .bell-area.ring { animation: bellRing .65s ease-in-out; }
-
-@keyframes bellRing {
-  0%, 100% { transform: rotate(0deg); }
-  15% { transform: rotate(22deg); }
-  30% { transform: rotate(-22deg); }
-  45% { transform: rotate(17deg); }
-  60% { transform: rotate(-17deg); }
-  75% { transform: rotate(8deg); }
-}
-
+@keyframes bellRing { 0%,100% { transform: rotate(0deg); } 15% { transform: rotate(22deg); } 30% { transform: rotate(-22deg); } 45% { transform: rotate(17deg); } 60% { transform: rotate(-17deg); } 75% { transform: rotate(8deg); } }
 .bell-area.ring span { filter: drop-shadow(0 0 15px #ffe500); }
-
-.hammer {
-  font-size: 75px;
-  margin: 5px;
-  transition: transform .15s;
-}
-
+.hammer { font-size: 75px; margin: 5px; transition: transform .15s; }
 .hammer.hit { animation: hammerHit .25s; }
-
-@keyframes hammerHit {
-  0% { transform: rotate(0deg) scale(1); }
-  40% { transform: rotate(-40deg) scale(1.25); }
-  70% { transform: rotate(15deg) scale(.9); }
-  100% { transform: rotate(0deg) scale(1); }
-}
-
-button {
-  border: 5px solid #ff8585;
-  background: radial-gradient(circle at 35% 25%, #ff7777, #c40000 70%);
-  color: white;
-  width: 210px;
-  height: 145px;
-  border-radius: 50%;
-  font-size: 26px;
-  font-weight: 1000;
-  cursor: pointer;
-  box-shadow: 0 12px 0 #760000, 0 18px 25px #0009;
-  text-shadow: 2px 2px #740000;
-  transition: transform .08s, box-shadow .08s;
-}
-
-button:active, button.hit {
-  transform: translateY(10px) scale(.97);
-  box-shadow: 0 2px 0 #760000;
-}
-
-button:focus-visible {
-  outline: 4px solid #ffcf35;
-  outline-offset: 5px;
-}
-
-button:disabled {
-  opacity: .7;
-  cursor: wait;
-}
-
-.message {
-  min-height: 42px;
-  color: #ffcf35;
-  font-size: 22px;
-  font-weight: bold;
-  margin: 22px 0 8px;
-  text-shadow: 0 0 10px #ffb700;
-}
-
-.stats {
-  margin: 18px 0;
-  color: #ddd;
-  font-size: 14px;
-}
-
+@keyframes hammerHit { 0% { transform: rotate(0deg) scale(1); } 40% { transform: rotate(-40deg) scale(1.25); } 70% { transform: rotate(15deg) scale(.9); } 100% { transform: rotate(0deg) scale(1); } }
+button { border: 5px solid #ff8585; background: radial-gradient(circle at 35% 25%, #ff7777, #c40000 70%); color: white; width: 210px; height: 145px; border-radius: 50%; font-size: 26px; font-weight: 1000; cursor: pointer; box-shadow: 0 12px 0 #760000, 0 18px 25px #0009; text-shadow: 2px 2px #740000; transition: transform .08s, box-shadow .08s; }
+button:active, button.hit { transform: translateY(10px) scale(.97); box-shadow: 0 2px 0 #760000; }
+button:focus-visible { outline: 4px solid #ffcf35; outline-offset: 5px; }
+button:disabled { opacity: .7; cursor: wait; }
+.message { min-height: 42px; color: #ffcf35; font-size: 22px; font-weight: bold; margin: 22px 0 8px; text-shadow: 0 0 10px #ffb700; }
+.stats { margin: 18px 0; color: #ddd; font-size: 14px; }
 .machine.shake { animation: machineShake .3s; }
-
-@keyframes machineShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px) rotate(-1deg); }
-  40% { transform: translateX(8px) rotate(1deg); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
-}
-
-.spark {
-  position: absolute;
-  font-size: 22px;
-  pointer-events: none;
-  animation: sparkFly .8s ease-out forwards;
-}
-
-@keyframes sparkFly {
-  0% { opacity: 1; transform: translate(0,0) scale(.5); }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x),var(--y)) scale(1.8);
-  }
-}
-
-footer {
-  padding: 20px;
-  color: #aaa;
-  font-size: 12px;
-}
-
-@media (max-width: 500px) {
-  .machine {
-    margin: 16px 10px;
-    padding: 20px 12px;
-  }
-}
-
-.poster-gallery {
-  max-width: 1000px;
-  margin: 50px auto;
-  padding: 25px 15px;
-  background: #252b33;
-  border: 3px solid #aeb5bd;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px #0008;
-}
-
-.poster-gallery h2 {
-  color: #ffcf35;
-  font-size: 30px;
-  text-shadow: 2px 2px #9a251d;
-}
-
-.poster-gallery h3 {
-  color: #eee;
-  letter-spacing: 3px;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 22px;
-  align-items: start;
-}
-
-.poster-grid img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border: 5px solid #d6b34c;
-  border-radius: 5px;
-  box-shadow: 0 8px 18px #0009;
-  transition: transform .25s;
-}
-
+@keyframes machineShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px) rotate(-1deg); } 40% { transform: translateX(8px) rotate(1deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+.spark { position: absolute; font-size: 22px; pointer-events: none; animation: sparkFly .8s ease-out forwards; }
+@keyframes sparkFly { 0% { opacity: 1; transform: translate(0,0) scale(.5); } 100% { opacity: 0; transform: translate(var(--x),var(--y)) scale(1.8); } }
+.poster-gallery { max-width: 1000px; margin: 50px auto; padding: 25px 15px; background: #252b33; border: 3px solid #aeb5bd; border-radius: 18px; box-shadow: 0 10px 30px #0008; }
+.poster-gallery h2 { color: #ffcf35; font-size: 30px; text-shadow: 2px 2px #9a251d; }
+.poster-gallery h3 { color: #eee; letter-spacing: 3px; font-size: 13px; margin-bottom: 25px; }
+.poster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; align-items: start; }
+.poster-grid img { width: 100%; height: auto; display: block; border: 5px solid #d6b34c; border-radius: 5px; box-shadow: 0 8px 18px #0009; transition: transform .25s; }
 .poster-grid img:hover { transform: scale(1.04) rotate(-1deg); }
-
+footer { padding: 20px; color: #aaa; font-size: 12px; }
+@media (max-width: 500px) { .machine { margin: 16px 10px; padding: 20px 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="subtitle">THE OFFICIAL(ISH) CAMPAIGN EXPERIENCE</div>
   <h1>DIRECTOR OF PREFAB</h1>
   <div class="subtitle">THE POWER IS IN YOUR HANDS!</div>
 </header>
-
 <main class="machine" id="machine">
-
   <div class="label">PREFAB POWER METER</div>
-  <div class="score" id="score">9,999,999</div>
+  <div class="score" id="score" aria-live="polite">9,999,999</div>
+  <div class="live-indicator" id="liveIndicator"><span class="live-dot"></span><span id="liveText">CONNECTING TO LIVE VOTES...</span></div>
   <div class="label">ABSOLUTE UNSTOPPABLE POWER</div>
-
   <div class="bell-area" id="bell"><span>🔔</span></div>
-
   <div class="gauge-area">
-    <div class="meter-labels">
-      <span>MAX!</span>
-      <span>WOW!</span>
-      <span>STRONG</span>
-      <span>WEAK</span>
-    </div>
-
-    <div class="meter" id="meter">
-      <div class="meter-fill" id="fill"></div>
-    </div>
+    <div class="meter-labels"><span>MAX!</span><span>WOW!</span><span>STRONG</span><span>WEAK</span></div>
+    <div class="meter" id="meter"><div class="meter-fill" id="fill"></div></div>
   </div>
-
   <div class="hammer" id="hammer">🔨</div>
-
   <button id="smash" type="button">WHACK IT!</button>
-
-  <div class="message" id="message">STEP RIGHT UP!</div>
-
-  <div class="stats">
-    BUTTON SMASHES:
-    <strong id="smashes">0</strong>
-  </div>
-
+  <div class="message" id="message" aria-live="polite">STEP RIGHT UP!</div>
+  <div class="stats">BUTTON SMASHES: <strong id="smashes">0</strong></div>
 </main>
-
-<footer>
-  Officially Unofficial Prefab Power Score.<br>
-  For entertainment purposes only.<br><br>
-  © 2026 Director of Prefab Campaign
-</footer>
-
-<!-- Supabase library -->
+<section class="poster-gallery">
+  <h2>CAMPAIGN HEADQUARTERS</h2>
+  <h3>THE OFFICIAL POSTER WALL</h3>
+  <div class="poster-grid">
+    <img src="./preview_6b181e58eb5565.63600544.jpg" alt="Director of Prefab campaign poster">
+    <img src="./Screenshot%202026-12-08%20100117.png" alt="Director of Prefab campaign poster">
+  </div>
+</section>
+<footer>Officially Unofficial Prefab Power Score.<br>For entertainment purposes only.<br><br>© 2026 Director of Prefab Campaign</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-
-// ======================================
-// SUPABASE CONNECTION
-// ======================================
-
+"use strict";
 const SUPABASE_URL = "https://cpvtxrlbuzbwwwdcxjqc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6ndaTQTkI_EDTuXiVS__RA_5IbqSiaT";
+const BASE_POWER = 9999999;
+const REFRESH_INTERVAL_MS = 10000;
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const originalMessages = [
+"ELECT THE OBVIOUS CHOICE!","THE COMPETITION HAS LEFT THE BUILDING!","WHY ARE WE EVEN HAVING AN ELECTION?","PREFAB POWER HAS A NAME!","THE BAR WAS LOW. I CLEARED IT ANYWAY!","OTHER CANDIDATES? ADORABLE.","MAKE THE OBVIOUS CHOICE!","THE WRITE-IN OPTION IS JUST EMBARRASSING!","LEADERSHIP HAS ENTERED THE CHAT!","THE OTHERS ARE STILL READING THE JOB DESCRIPTION!","THIS ISN'T A CONTEST. IT'S A FORMALITY!","LESS TALK. MORE PREFAB!","THE PEOPLE DEMAND EXCELLENCE!","I'D SAY GOOD LUCK TO THE OTHERS, BUT...","THE CROWN IS LOOKING FOR ITS OWNER!","WHY SETTLE FOR ALMOST QUALIFIED?","THE STANDARD HAS BEEN SET!","THE OPPOSITION NEEDS A MAP!","PREFAB DESERVES A DIRECTOR. HELLO!","THE BALLOT IS JUST CATCHING UP!","THE OTHER CAMPAIGNS ARE ON MUTE!","A CLEAR CHOICE IN AN UNCLEAR WORLD!","THE COMPETITION IS MOSTLY A RUMOR!","ELECT FIRST. ASK QUESTIONS NEVER!","THE POWER OF PREFAB IS CALLING!","THE OTHERS BROUGHT A FLYER. I BROUGHT A PLAN!","THIS MUCH OBVIOUSNESS SHOULD BE ILLEGAL!","SOMEONE TELL THE OTHERS IT'S ELECTION SEASON!","THE PEOPLE HAVE EXCELLENT TASTE!","NO DRAMA. JUST DOMINANCE!","THE PREFAB ERA STARTS HERE!","THE OTHERS ARE STILL FORMING A COMMITTEE!","LEADERSHIP IS NOT A GROUP PROJECT!","ONE CANDIDATE. ONE CLEAR ANSWER!","I DIDN'T CHOOSE THE PREFAB LIFE. IT CHOSE ME!","THE CAMPAIGN TRAIL ENDS RIGHT HERE!","WHY VOTE FOR A QUESTION MARK?","THE OTHER GUYS ARE STILL WARMING UP!","PREFAB POWER. ZERO COMPETITION ENERGY!","THIS ELECTION NEEDS A PLOT TWIST. JUST KIDDING!","THE OBVIOUS CHOICE JUST GOT LOUDER!","THE OTHERS HAVE BEEN NOTIFIED. GOOD LUCK!","EXPERIENCE THE POWER OF AN EASY DECISION!","THE COMPETITION IS GIVING PARTICIPATION TROPHY!","LESS CAMPAIGN. MORE CAPABILITY!","THE DIRECTOR'S CHAIR IS GETTING WARM!","I'M NOT SAYING IT'S A LANDSLIDE...","THE PREFAB PEOPLE KNOW WHAT'S UP!","SOME CAMPAIGNS NEED MOMENTUM. THIS ONE HAS IT!","THE OTHERS ARE STILL LOOKING FOR THE START LINE!","ELECT THE PERSON WHO SHOWED UP!","THE FUTURE CALLED. IT WANTS PREFAB!","THIS IS WHAT UNSTOPPABLE LOOKS LIKE!","THE OTHERS HAVE SOME HOMEWORK TO DO!","THE POWER METER DOESN'T LIE!","THE CAMPAIGN IS STRONG. THE COMPETITION IS... QUIET!","PREFAB LEADERSHIP: COMING SOON!","A VOTE FOR COMMON SENSE!","THE ALTERNATIVES ARE FEELING AWKWARD!","THE OTHERS ARE STILL FINDING THEIR HAMMERS!","THE ONLY THING MISSING IS YOUR VOTE!","WHY OVERTHINK THE OBVIOUS?","THE DIRECTOR HAS ENTERED THE ARENA!","SOMEONE CHECK ON THE COMPETITION!","THE PREFAB REVOLUTION WILL BE DIRECTED!","THE OTHER CAMPAIGNS NEED A POWER BOOST!","THE CHOICE IS CLEARER THAN THIS SCOREBOARD!","BIG PLANS. BIGGER HAMMER!","THE OTHERS BROUGHT EXCUSES. I BROUGHT RESULTS!","THIS MACHINE HAS BETTER JUDGMENT THAN MOST!","THE PEOPLE ARE READY FOR AN UPGRADE!","THE OPPOSITION IS STILL BUFFERING!","A LITTLE LESS COMPETITION, A LOT MORE LEADERSHIP!","THE DIRECTOR OF PREFAB HAS A NICE RING TO IT!","NO CONTEST? NO COMMENT!","THE FUTURE IS LOOKING VERY PREFAB!","THE OTHER CANDIDATES NEED A MOMENT!","THE POWER IS REAL. THE CHOICE IS YOURS!","THE CAMPAIGN THAT BROUGHT A HAMMER TO A NAIL!","PREFAB LEADERSHIP IS NOT A DRILL!","THE OTHERS ARE STILL WORKING ON THEIR SLOGANS!","ELECT THE ENERGY. ELECT THE VISION!","THE BELL RINGS FOR LEADERSHIP!","THE COMPETITION IS HAVING A QUIET DAY!","I'M JUST HERE MAKING THE DECISION EASY!","THIS IS WHAT A STRONG CANDIDATE LOOKS LIKE!","THE PREFAB FUTURE IS UNDER NEW MANAGEMENT!","THE OTHERS HAVE BEEN OUT-HAMMERED!","NO SHORTAGE OF CONFIDENCE HERE!","THE CAMPAIGN IS RUNNING ON ALL CYLINDERS!","THE DIRECTOR'S OFFICE IS CALLING!","THE ALTERNATIVES ARE STILL LOADING!","THE OBVIOUS CHOICE DOESN'T NEED AN INTRODUCTION!","PREFAB POWER IS A MOVEMENT!","THE OTHERS BROUGHT A SPEECH. I BROUGHT THE BELL!","THE PEOPLE DESERVE THE VERY BEST!","THE COMPETITION IS NOT EXACTLY KEEPING ME UP AT NIGHT!","THE HAMMER HAS SPOKEN!","A LANDSLIDE IN THE MAKING!","THE ONLY WAY IS PREFAB!","LET'S MAKE THIS OFFICIAL!","DIRECTOR OF PREFAB. SAY IT AGAIN!","THE OBVIOUS CHOICE. EVERY SINGLE TIME!"
+];
+const moreMessages = [
+"I HAVE THE HAMMER. YOU HAVE THE VOTE.","SOMEONE HIDE THE WAFFLES!","PREFAB GO BRRRRR!","THE HAMMER HAS ENTERED ITS PRIME!","I'M NOT A WIZARD. I'M JUST THAT GOOD!","PLEASE REMAIN CALM. OR DON'T!","THAT'S A LOT OF POWER FOR ONE HUMAN!","THE BELL HAS A FAVORITE CANDIDATE!","EVEN THE HAMMER IS IMPRESSED!","SOMEONE CALL THE NATIONAL WEATHER SERVICE!","IT'S GETTING HOT IN THE PREFAB KITCHEN!","I CAME. I SAW. I WHACKED!","THE HAMMER DEMANDS RESPECT!","THAT BUTTON NEVER STOOD A CHANCE!","PREFAB POWER LEVEL: BANANAS!","THE METER NEEDS A VACATION!","I'M GOING TO NEED A BIGGER HAMMER!","THAT WAS PERSONAL!","THE BELL JUST FILED A COMPLAINT!","SOMEWHERE A COMPETITOR JUST SNEEZED!","THAT'S NOT A BUTTON. THAT'S A LIFESTYLE!","HAVE YOU TRIED TURNING THE COMPETITION OFF AND ON?","THE HAMMER IS NOW THE CAMPAIGN MANAGER!","I HOPE THAT BUTTON HAS GOOD INSURANCE!","PREFAB IS MY LOVE LANGUAGE!","THE METER JUST SAW ITS LIFE FLASH BEFORE ITS EYES!","THAT SMASH HAD A ZIP CODE!","BREAKING NEWS: BUTTON DESTROYED!","THE HAMMER HAS NO INDOOR VOICE!","I'M HERE FOR A GOOD TIME AND A GREAT ELECTION!","THAT'S WHAT I CALL A POWER NAP. FOR THE OTHERS!","THE BELL IS SINGING MY PRAISES!","I DIDN'T BREAK IT. I IMPROVED IT!","THE BUTTON HAS ENTERED EARLY RETIREMENT!","SOMEONE GET THIS HAMMER A PAY RAISE!","PREFAB? MORE LIKE PREFABULOUS!","THAT WAS LOUDER THAN MY LAST MEETING!","THE POWER IS STRONG WITH THIS ONE!","I'M BASICALLY A HUMAN JACKHAMMER!","THE SCOREBOARD NEEDS A THERAPIST!","THE HAMMER SAID WHAT IT SAID!","THAT BUTTON OWES ME MONEY!","I'M NOT SAYING I'M A LEGEND...","THE METER JUST REQUESTED A TRANSFER!","SOMEONE CHECK THE BUILDING FOUNDATION!","THIS IS WHY WE CAN'T HAVE NICE BUTTONS!","PREFAB POWER: NOW WITH EXTRA SAUCE!","I'VE GOT 99 PROBLEMS BUT A WEAK SMASH AIN'T ONE!","THAT WAS A CAREER-DEFINING WHACK!","THE BELL IS NOW MY PERSONAL FAN CLUB!","SOMEONE ALERT THE CARNIVAL!","THE HAMMER HAS UNIONIZED!","THAT SMASH WAS SPONSORED BY PURE CONFIDENCE!","I'M JUST HERE FOR THE CONFETTI!","THE BUTTON KNOWS WHAT IT DID!","THAT WAS A PROFESSIONAL-GRADE BONK!","PREFAB POWER: SCIENCE CAN'T EXPLAIN IT!","THE HAMMER IS ASKING FOR A WEEKEND OFF!","THAT'S A WRAP. WAIT, SMASH AGAIN!","I'M THE REASON THIS MACHINE HAS A WARRANTY!","THE COMPETITION JUST FELT A DISTURBANCE!","SOMEONE GET THE BELL A DRINK!","THE BUTTON HAS SEEN ENOUGH!","THAT WAS A WHOLE MEAL OF A SMASH!","THE HAMMER IS MY EMOTIONAL SUPPORT TOOL!","PREFAB POWER: SERVED HOT!","I SMASH, THEREFORE I AM!","THAT METER ISN'T BUILT FOR THIS NONSENSE!","THE SCOREBOARD IS BLUSHING!","I HAVE ACHIEVED MAXIMUM BONK!","THAT WAS A VERY EDUCATED WHACK!","THE BELL JUST HIT A HIGH NOTE!","THE HAMMER HAS MAIN CHARACTER ENERGY!","SOMEONE GET ME A CAPE!","THAT BUTTON JUST MET ITS MATCH!","PREFAB POWER: 100% ORGANIC NONSENSE!","I'M BASICALLY A HUMAN THUNDERSTORM!","THE METER IS NOW ON PTO!","THAT SMASH DESERVES ITS OWN HOLIDAY!","THE HAMMER IS DUE FOR A PERFORMANCE REVIEW!","THAT WAS A BIG OL' BONK!","SOMEONE TELL THE LAWS OF PHYSICS TO RELAX!","I'M NOT LOUD. THE BUTTON IS!","THE BELL HAS ENTERED THE CHAT!","THAT SMASH HAD ABSOLUTELY NO BUSINESS!","PREFAB POWER: TOO MUCH SAUCE!","THE HAMMER IS RUNNING FOR OFFICE NEXT!","I'D LIKE TO THANK THE ACADEMY AND THIS BUTTON!","THAT WAS MORE DRAMATIC THAN A SOAP OPERA!","THE METER JUST UNFOLLOWED ME!","SOMEONE GET THIS MACHINE A SNACK!","I'M WHACKING WITH PURPOSE!","THAT BUTTON IS GOING TO NEED A MINUTE!","THE HAMMER HAS ZERO CHILL!","PREFAB POWER: THE SEQUEL!","THAT WAS A CINEMATIC BONK!","THE BELL IS NOW ON MY PAYROLL!","I'M BASICALLY A WALKING POWER OUTAGE!","THAT SMASH WAS UNNECESSARILY BEAUTIFUL!","THE METER HAS LEFT THE GROUP CHAT!","AND THAT, FOLKS, IS HOW YOU BONK!"
+];
+const messages = [...originalMessages, ...moreMessages];
 
-// ======================================
-// GAME VARIABLES
-// ======================================
-
-let power = 9999999;
+let power = BASE_POWER;
 let smashes = 0;
 let isSmashing = false;
+let audioContext;
+let supabaseClient;
 
 const score = document.getElementById("score");
 const smashCount = document.getElementById("smashes");
@@ -377,259 +116,132 @@ const hammer = document.getElementById("hammer");
 const machine = document.getElementById("machine");
 const meter = document.getElementById("meter");
 const bell = document.getElementById("bell");
+const liveIndicator = document.getElementById("liveIndicator");
+const liveText = document.getElementById("liveText");
 
-const messages = [
-  "NEW WORLD RECORD!",
-  "THE BELL IS RINGING!",
-  "PREFAB POWER OVERLOAD!",
-  "THAT'S SOME SERIOUS HAMMERING!",
-  "THE COMPETITION IS... WHERE?",
-  "UNBELIEVABLE STRENGTH!",
-  "THE METER CAN'T HANDLE IT!",
-  "CALL THE CARNIVAL OWNER!",
-  "THAT THING IS OFF THE CHARTS!",
-  "PREFAB POWER SUPREME!"
-];
-
-let audioContext;
-
-// ======================================
-// LOAD TOTAL VOTES FROM SUPABASE
-// ======================================
-
-async function loadVotes() {
-  const { data, error } = await supabaseClient.rpc(
-    "get_prefab_vote_count"
-  );
-
-  if (error) {
-    console.error("Could not load votes:", error);
-    message.textContent = "COULD NOT LOAD VOTES";
-    return;
-  }
-
-  smashes = Number(data);
-  power = 9999999 + smashes;
-
-  score.textContent = power.toLocaleString("en-US");
-  smashCount.textContent = smashes.toLocaleString("en-US");
+function setLiveStatus(isLive, text) {
+  liveIndicator.classList.toggle("offline", !isLive);
+  liveText.textContent = text;
 }
-
-// ======================================
-// BELL SOUND
-// ======================================
-
+function normalizeVoteCount(data) {
+  const value = Array.isArray(data) ? data[0] : data;
+  const possibleNumber = value && typeof value === "object" ? Object.values(value)[0] : value;
+  const count = Number(possibleNumber);
+  if (!Number.isFinite(count) || count < 0) throw new Error("Supabase returned an invalid vote count.");
+  return Math.floor(count);
+}
+function updateScore(count) {
+  smashes = count;
+  power = BASE_POWER + count;
+  score.textContent = power.toLocaleString("en-US");
+  smashCount.textContent = count.toLocaleString("en-US");
+}
+async function loadVotes({ silent = false } = {}) {
+  try {
+    const { data, error } = await supabaseClient.rpc("get_prefab_vote_count");
+    if (error) throw error;
+    updateScore(normalizeVoteCount(data));
+    setLiveStatus(true, "LIVE VOTES FROM SUPABASE");
+  } catch (error) {
+    console.error("Could not load votes:", error);
+    setLiveStatus(false, "LIVE VOTES TEMPORARILY UNAVAILABLE");
+    if (!silent && !isSmashing) message.textContent = "COULD NOT LOAD LIVE VOTES";
+  }
+}
+function restartAnimation(element, className) {
+  element.classList.remove(className);
+  void element.offsetWidth;
+  element.classList.add(className);
+}
 function ringBell() {
   try {
-    audioContext ??= new (
-      window.AudioContext || window.webkitAudioContext
-    )();
-
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
-
-    [880, 1175, 1568].forEach((frequency, index) => {
+    audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+    [880,1175,1568].forEach((frequency,index) => {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
-
       oscillator.type = "sine";
       oscillator.frequency.value = frequency;
-
       const start = audioContext.currentTime + index * 0.09;
-
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.5);
-
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(0.16,start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start + 0.5);
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
-
       oscillator.start(start);
       oscillator.stop(start + 0.55);
     });
-
-  } catch (error) {
-    console.warn("Bell sound unavailable:", error);
-  }
+  } catch (error) { console.warn("Bell sound unavailable:", error); }
 }
-
-// ======================================
-// SPARK EFFECT
-// ======================================
-
 function makeSparks() {
-  const symbols = ["✨", "⭐", "💥", "⚡"];
-
+  const symbols = ["✨","⭐","💥","⚡"];
   for (let i = 0; i < 12; i++) {
     const spark = document.createElement("div");
-
     spark.className = "spark";
-    spark.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
-
+    spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     spark.style.left = (40 + Math.random() * 20) + "%";
     spark.style.top = "45%";
-
-    spark.style.setProperty(
-      "--x",
-      (Math.random() * 300 - 150) + "px"
-    );
-
-    spark.style.setProperty(
-      "--y",
-      (Math.random() * 260 - 130) + "px"
-    );
-
+    spark.style.setProperty("--x", (Math.random() * 300 - 150) + "px");
+    spark.style.setProperty("--y", (Math.random() * 260 - 130) + "px");
     machine.appendChild(spark);
-
     setTimeout(() => spark.remove(), 850);
   }
 }
-
-// ======================================
-// SMASH BUTTON
-// ======================================
-
+function runSuccessEffects() {
+  restartAnimation(score,"flash");
+  fill.style.height = "8%";
+  void fill.offsetWidth;
+  fill.style.height = "100%";
+  restartAnimation(meter,"blast");
+  restartAnimation(bell,"ring");
+  restartAnimation(hammer,"hit");
+  restartAnimation(machine,"shake");
+  button.classList.add("hit");
+  message.textContent = messages[Math.floor(Math.random() * messages.length)];
+  makeSparks();
+  ringBell();
+  setTimeout(() => { button.classList.remove("hit"); hammer.classList.remove("hit"); }, 250);
+}
 async function smashIt() {
-
-  // Prevent overlapping requests
-  if (isSmashing) return;
-
+  if (isSmashing || !supabaseClient) return;
   isSmashing = true;
   button.disabled = true;
-
+  button.textContent = "COUNTING...";
   try {
-
-    // Record the vote in Supabase
-    const { data, error } = await supabaseClient.rpc(
-      "record_prefab_vote"
-    );
-
-    if (error) {
-      throw error;
-    }
-
-    // Update the counters only after database confirmation
-    smashes = Number(data);
-    power = 9999999 + smashes;
-
-    score.textContent = power.toLocaleString("en-US");
-    smashCount.textContent = smashes.toLocaleString("en-US");
-
-    // Score flash
-    score.classList.remove("flash");
-    void score.offsetWidth;
-    score.classList.add("flash");
-
-    // Thermometer
-    fill.style.height = "8%";
-    void fill.offsetWidth;
-    fill.style.height = "100%";
-
-    // Meter flash
-    meter.classList.remove("blast");
-    void meter.offsetWidth;
-    meter.classList.add("blast");
-
-    // Ring bell
-    bell.classList.remove("ring");
-    void bell.offsetWidth;
-    bell.classList.add("ring");
-
-    // Hammer animation
-    hammer.classList.remove("hit");
-    void hammer.offsetWidth;
-    hammer.classList.add("hit");
-
-    // Shake machine
-    machine.classList.remove("shake");
-    void machine.offsetWidth;
-    machine.classList.add("shake");
-
-    // Button press
-    button.classList.add("hit");
-
-    // Random announcement
-    message.textContent =
-      messages[Math.floor(Math.random() * messages.length)];
-
-    // Sparks
-    makeSparks();
-
-    // Sound
-    ringBell();
-
-    setTimeout(() => {
-      button.classList.remove("hit");
-      hammer.classList.remove("hit");
-    }, 250);
-
+    const { data, error } = await supabaseClient.rpc("record_prefab_vote");
+    if (error) throw error;
+    updateScore(normalizeVoteCount(data));
+    setLiveStatus(true, "LIVE VOTES FROM SUPABASE");
+    runSuccessEffects();
   } catch (error) {
-
     console.error("Vote recording failed:", error);
     message.textContent = "VOTE NOT RECORDED - TRY AGAIN!";
-
+    setLiveStatus(false, "VOTE CONNECTION ERROR");
   } finally {
-
     isSmashing = false;
     button.disabled = false;
-
+    button.textContent = "WHACK IT!";
   }
 }
-
-// ======================================
-// BUTTON AND KEYBOARD
-// ======================================
-
-button.addEventListener("click", smashIt);
-
-document.addEventListener("keydown", event => {
-  if (
-    event.code === "Space" &&
-    event.target.tagName !== "BUTTON" &&
-    !event.repeat
-  ) {
-    event.preventDefault();
-    smashIt();
+function initialize() {
+  if (!window.supabase) {
+    button.disabled = true;
+    message.textContent = "SUPABASE LIBRARY DID NOT LOAD";
+    setLiveStatus(false, "LIVE VOTES UNAVAILABLE");
+    return;
   }
-});
-
-// ======================================
-// INITIAL DATABASE LOAD
-// ======================================
-
-loadVotes();
-
-// Refresh shared vote count every 10 seconds
-setInterval(loadVotes, 10000);
-
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  button.addEventListener("click", smashIt);
+  document.addEventListener("keydown", event => {
+    if (event.code === "Space" && event.target.tagName !== "BUTTON" && !event.repeat) {
+      event.preventDefault();
+      smashIt();
+    }
+  });
+  loadVotes();
+  setInterval(() => loadVotes({ silent: true }), REFRESH_INTERVAL_MS);
+}
+initialize();
 </script>
-
-<section class="poster-gallery">
-
-  <h2>CAMPAIGN HEADQUARTERS</h2>
-  <h3>THE OFFICIAL POSTER WALL</h3>
-
-  <div class="poster-grid">
-
-    <img
-      src="./preview_6b181e58eb5565.63600544.jpg"
-      alt="Director of Prefab campaign poster">
-
-    <img
-      src="./Screenshot%202026-12-08%20100117.png"
-      alt="Director of Prefab campaign poster">
-
-  </div>
-
-</section>
-
-<footer>
-  Officially Unofficial Prefab Power Score.<br>
-  For entertainment purposes only.<br><br>
-  © 2026 Director of Prefab Campaign
-</footer>
-
 </body>
 </html>
